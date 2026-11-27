@@ -25,6 +25,7 @@
 ### 3. Fathy Ahmed
 * **التطوير (Development):**
   * `doctors.html`
+  * booking.html
 * **المخططات (Diagrams):**
   * Sequence Diagram
 
@@ -56,4 +57,8 @@
 * **التطوير (Development):**
   * `doctor-profile.html`
   * `doctor-profile(2).html`
-  * `admin -dashboard.html`
+  
+### 8. Abdelaziz 
+   * `admin -dashboard.html`
+   *  scripts.js
+   
