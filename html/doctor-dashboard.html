@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <aside>
+        <h3>Doctor Dashboard</h3>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#doctor">Doctor Information</a></li>
+                <li><a href="#today">Today's Appointments</a></li>
+                <li><a href="#upcoming">Upcoming Appointments</a></li>
+                <li><a href="#schedule">Patient Schedule</a></li>
+            </ul>
+        </nav>
+    </aside>
+    <main>
+        <div class="container" id="home">
+            <h1>Welcome, Doctor!</h1>
+            <p>You Can Manage And View Your Appointments Here.</p>
+            <section class="card-container" id="doctor">
+                <div class="card">
+                    <h3>Doctor Information</h3>
+                    <p><strong>Name:</strong> Dr. Ahmed Mohamed</p>
+                    <p><strong>Specialization:</strong> Cardiology</p>
+                    <p><strong>Gmail:</strong> doctor@gmail.com</p>
+                </div>
+            </section>
+            <section class="card-container" id="today">
+                <div class="card">
+                    <h3>Today's Appointments</h3>
+                    <p>3 Appointments</p>
+                </div>
+                <!-- Upcoming Appointments -->
+                <div class="card" id="upcoming">
+                    <h3>Upcoming Appointments</h3>
+                    <p>5 Appointments</p>
+                </div>
+            </section>
+            <section id="schedule">
+                <h2>Patient Schedule</h2>
+                <p>Confirmed Or Pending Appointments</p>
+                <table>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>ID</th>
+                        <th>Patient Age</th>
+                        <th>Phone Number</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Patient Status</th>
+                    </tr>
+                    <tr>
+                        <td>Ahmad Fathy</td>
+                        <td>12</td>
+                        <td>23</td>
+                        <td>023441371</td>
+                        <td>11/12/2027</td>
+                        <td>10:00</td>
+                        <td>
+                            <span class="status status-confirmed">
+                                Confirmed
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Ali Waled</td>
+                        <td>11</td>
+                        <td>28</td>
+                        <td>012341371</td>
+                        <td>13/12/2027</td>
+                        <td>3:00</td>
+                        <td>
+                            <span class="status status-confirmed">
+                                Confirmed
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Omar Mustafa</td>
+                        <td>2</td>
+                        <td>20</td>
+                        <td>094321371</td>
+                        <td>19/12/2027</td>
+                        <td>1:00</td>
+                        <td>
+                            <span class="status status-pending">
+                                Pending
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Mustafa Wael</td>
+                        <td>9</td>
+                        <td>19</td>
+                        <td>021001371</td>
+                        <td>10/12/2027</td>
+                        <td>4:00</td>
+                        <td>
+                            <span class="status status-pending">
+                                Pending
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <p>Doctor Dashboard - Our Clinic</p>
+    </footer>
+</body>
+</html>
