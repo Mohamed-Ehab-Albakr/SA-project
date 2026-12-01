@@ -25,9 +25,41 @@
             <a href="#" class="main-button">Login</a>
         </nav>
     </header>
-
    
-    <div id="appointments-list"></div>
+    <button onclick="showAppTable()" id="show-app-button">Show My Appointments</button>
+
+    <div id="appointments-list" class="appointments-table-div" style="display:none;">
+    <table class="appointments-table">
+        <thead>
+          <tr>
+      <th>Doctor</th>   
+      <th>Specialty</th>
+      <th>Date</th>
+      <th>Time</th> 
+          </tr>
+        </thead>
+        <tr>
+            <td>Dr.Mohamed Ali</td>
+            <td>Cardiologist</td>
+            <td>2026-12-15</td>
+            <td>10:00 AM</td>
+        </tr>
+        <tr>
+            <td>Dr.Ahmed Hussein</td>
+            <td>Neurologist</td>
+            <td>2026-12-16</td>
+            <td>02:00 PM</td>
+        </tr>
+        <tr>
+            <td>Dr.Sherif Ibrahim</td>
+            <td>Dermatologist</td>
+            <td>2026-12-17</td>
+            <td>03:00 PM</td>
+        </tr>
+
+    </table>
+
+    </div>
    
 
 
