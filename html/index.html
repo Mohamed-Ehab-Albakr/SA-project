@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clinic Appointment - Login</title>
+    <link rel="stylesheet" href="../css/Style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="navbar">
+            <div class="logo">ClinicCare</div>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="my-appointments.html">My Appointments</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="container main-layout">
+
+        <!-- Left Column: Welcome & Features Section -->
+        <section class="welcome-section">
+            <h5>BETTER CARE STARTS HERE</h5>
+            <h1>Your Health,<br> Our Priority.</h1>
+            <p>
+                A smarter way to manage clinical appointments and healthcare services.
+            </p>
+            
+            <div class="hero-image-container">
+                <img src="../images/doctor.jpg" alt="Doctor Healthcare Illustration" class="hero-image">
+                
+                <!-- Floating Card 1 -->
+                <div class="floating-card message-1">
+                    <div class="card-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#168b91" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div class="text-content">
+                        <h4>Care, right on time.</h4>
+                        <p>Your next appointment, simplified.</p>
+                    </div>
+                    <span class="check-icon">✓</span>
+                </div>
+
+                <!-- Floating Card 2 -->
+                <div class="floating-card message-2">
+                    <div class="avatars">
+                        <span class="avatar-badge av-1">JD</span>
+                        <span class="avatar-badge av-2">AS</span>
+                        <span class="avatar-badge av-3">MK</span>
+                    </div>
+                    <div class="text-content">
+                        <h4>Connected by care</h4>
+                        <p>Patients. Doctors. Together.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="welcome-card">
+                <h5>FEEL-GOOD PLANNING</h5>
+                <h2>Your next visit starts here.</h2>
+                <p>
+                    Choose your care. Meet your clinician.
+                    Find a time that works for you.
+                </p>
+                <button type="button">Care that fits around your day</button>
+            </div>
+
+            <div class="features-container">
+                <div class="welcome-feature">
+                    <span>01</span>
+                    <div>
+                        <h4>FIND YOUR DOCTOR EASILY</h4>
+                        <p>AVAILABLE 24/7</p>
+                    </div>
+                </div>
+
+                <div class="welcome-feature">
+                    <span>02</span>
+                    <div>
+                        <h4>ALL IN 1 PLACE</h4>
+                        <p>Your appointment details, in one place.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h6>Thoughtfully connected. Securely cared for.</h6>
+        </section>
+
+        <!-- Right Column: Login & Registration Section -->
+        <section class="auth-wrapper">
+            <div class="form-container login-Part" id="login-box">
+                <h2>Welcome Back</h2>
+                <p>Sign in to access your account.</p>
+
+                <form class="login-form">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email address">
+
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password">
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-link">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Login →
+                    </button>
+                </form>
+            </div>
+
+            <!-- Register Form (FR-01) -->
+            <div class="form-container register-Part" id="register-box" style="display: none;">
+                <h2>Create Patient Account</h2>
+                <p>Enter your personal information to register.</p>
+
+                <form class="register-form">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" placeholder="Enter your full name">
+
+                    <label for="reg-phone">Phone Number</label>
+                    <input type="text" id="reg-phone" placeholder="Enter your phone number">
+
+                    <label for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" placeholder="Enter your email address">
+
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" placeholder="Create a password">
+
+                    <button type="submit" class="login-button">
+                        Create Account
+                    </button>
+                </form>
+
+                <p style="margin-top: 15px;">
+                    Already have an account? <a href="#" id="show-login-link">Sign in</a>
+                </p>
+            </div>
+
+            <div class="registeration">
+                <p>Don't have an account? Make one</p>
+                <a href="#" id="show-register-link">Create an account</a>
+            </div>
+
+            <div class="help-option">
+                <p>Having trouble signing in?</p>
+                <a href="#">Get help ↗</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Clinical Appointments@gmail.com , All rights reserver 2026</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+
+</html>
