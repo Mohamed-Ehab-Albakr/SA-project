@@ -200,6 +200,15 @@ table tr:hover {
     flex: 1;
     background-color: transparent;
     padding: 0;
+    margin-bottom: 30px;
+}
+
+.welcome-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    margin: 25px 0;
 }
 
 .welcome-section h1 {
@@ -213,14 +222,6 @@ table tr:hover {
     font-size: 12px;
     letter-spacing: 1px;
     margin-bottom: 10px;
-}
-
-.welcome-card {
-    background-color: white;
-    padding: 25px;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-    margin: 25px 0;
 }
 
 .features-container {
@@ -515,6 +516,83 @@ table tr:hover {
     background-color: #117177;
 }
 
+/* ADMIN DASHBOARD STYLES */
+
+.sidebar {
+  width: 260px;
+  background: var(--white, #ffffff);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  height: fit-content;
+  flex-shrink: 0;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  margin-bottom: 10px;
+}
+
+.sidebar a {
+  text-decoration: none;
+  color: var(--text, #263746);
+  font-weight: bold;
+  display: block;
+  padding: 12px 15px;
+  border-radius: 5px;
+  transition: background-color 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+  background-color: var(--primary, #123b52);
+  color: #ffffff;
+}
+
+.dashboard-content {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.management-section {
+  margin-bottom: 30px;
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.inline-form input,
+.inline-form select {
+  padding: 10px;
+  border: 1px solid var(--border, #dce5ea);
+  border-radius: 5px;
+  flex: 1 1 200px;
+}
+
+.inline-form button,
+table button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: #ffffff;
+}
+
+.hidden {
+  display: none;
+}
+
 /* footer part */
 footer {
     background-color: #174c66;
@@ -584,5 +662,10 @@ footer p {
     table th,
     table td {
         padding: 10px;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
     }
 }

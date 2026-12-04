@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard</title>
+    <link rel="stylesheet" href="../css/Style.css">
+</head>
+<body>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="#" id="logoutLink">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container main-layout">
+        <section>
+            <h1>Patient Dashboard</h1>
+            <p>Welcome to  patient dashboard</p>
+
+            <div class="profile-section">
+                <h2>My Profile</h2>
+                <p><b>Name:</b> <span id="displayName"></span></p>
+                <p><b>Email:</b> <span id="displayEmail"></span></p>
+                <p><b>Phone:</b> <span id="displayPhone"></span></p>
+            </div>
+
+            <div class="update-profile-section">
+                <h2>Update My Profile</h2>
+                <form id="profileForm" class="register-form">
+                    <label for="name">Full Name:</label>
+                    <input type="text" id="name" required>
+
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required>
+
+                    <label for="phone">Phone:</label>
+                    <input type="text" id="phone" required>
+
+                    <button type="submit">Update Profile</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="appointments-section">
+            <h2>Upcoming Appointments</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Doctor</th>
+                        <th>Specialty</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="appointmentsTableBody">
+                    <tr>
+                        <td>Dr. Diaa Awady</td>
+                        <td>Cardiology</td>
+                        <td>2026-12-10</td>
+                        <td>10:00 AM</td>
+                        <td>Confirmed</td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Mariam Ahmed</td>
+                        <td>Dermatology</td>
+                        <td>2026-12-15</td>
+                        <td>02:30 PM</td>
+                        <td>Pending</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>  all rights reserved.</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

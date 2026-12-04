@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - MyClinic</title>
+    <link rel="stylesheet" href="../css/Style.css" />
+    <link rel="stylesheet" href="../css/admin-dashboard.css" />
+  </head>
+  <body id="admin-page">
+    <header>
+      <nav class="navbar">
+        <div class="logo">MyClinic</div>
+        <ul>
+          <li><a href="index.html" id="logout-btn">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="main-layout">
+      <aside class="sidebar">
+        <nav>
+          <ul>
+            <li><a href="#doctors-section" class="active">Doctors</a></li>
+            <li><a href="#specialties-section">Specialties</a></li>
+            <li><a href="#patients-section">Patients</a></li>
+            <li><a href="#appointments-section">Appointments</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="dashboard-content">
+        <section class="welcome-section">
+          <h1>Admin Dashboard</h1>
+          <p>Manage doctors, specialties, patients, and appointments.</p>
+        </section>
+
+        <!-- FR-15: Doctors Management with Login Credentials -->
+        <section id="doctors-section" class="management-section card">
+          <h2>Doctors Management</h2>
+          <form id="doctorForm" class="inline-form">
+            <input type="hidden" id="doc-id" />
+            <input
+              type="text"
+              id="doc-name"
+              placeholder="Doctor Name"
+              required
+            />
+            <select id="doc-specialty" required>
+              <option value="">Select Specialty</option>
+            </select>
+            <input
+              type="number"
+              id="doc-exp"
+              placeholder="Experience (years)"
+              min="0"
+              required
+            />
+            <input
+              type="email"
+              id="doc-email"
+              placeholder="Doctor Email (for Login)"
+              required
+            />
+            <input
+              type="password"
+              id="doc-password"
+              placeholder="Temporary Password"
+              required
+            />
+            <input type="text" id="doc-bio" placeholder="Short Bio" />
+            <input
+              type="text"
+              id="doc-image"
+              placeholder="Image URL"
+              required
+            />
+            <button type="submit" id="doc-submit-btn">Add Doctor</button>
+            <button
+              type="button"
+              id="doc-cancel-btn"
+              class="btn-secondary hidden"
+            >
+              Cancel
+            </button>
+          </form>
+
+          <table id="doctors-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Specialty</th>
+                <th>Experience</th>
+                <th>Email</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <!-- FR-15: Specialties Management -->
+        <section id="specialties-section" class="management-section card">
+          <h2>Specialties Management</h2>
+          <form id="specialtyForm" class="inline-form">
+            <input
+              type="text"
+              id="specialty-name"
+              placeholder="New Specialty Name"
+              required
+            />
+            <button type="submit">Add Specialty</button>
+          </form>
+
+          <table id="spec-table">
+            <thead>
+              <tr>
+                <th>Specialty</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <!-- FR-16: Patients Management -->
+        <section id="patients-section" class="management-section card">
+          <h2>Patients Management</h2>
+          <table id="patients-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <!-- FR-16: Appointments Management -->
+        <section id="appointments-section" class="management-section card">
+          <h2>Appointments Management</h2>
+          <table id="appointments-table">
+            <thead>
+              <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date &amp; Time</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <!-- Add New Admin -->
+        <section id="add-admin-section" class="management-section card">
+          <h2>Add New Admin</h2>
+          <form id="addAdminForm" class="inline-form">
+            <input
+              type="text"
+              id="adminName"
+              placeholder="Full Name"
+              required
+            />
+            <input
+              type="email"
+              id="adminEmail"
+              placeholder="Admin Email"
+              required
+            />
+            <input
+              type="password"
+              id="adminPassword"
+              placeholder="Password"
+              required
+            />
+            <button type="submit" id="add-admin-btn">Add Admin</button>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <footer>
+      <p>All Rights Reserved © 2026</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>
