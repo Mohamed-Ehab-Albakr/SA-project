@@ -5,116 +5,173 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Doctor Dashboard</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../css/Style.css">
+    <link rel="stylesheet" href="../css/doctor-dashboard.css">
 </head>
 
-<body>
+<body class="dd-page">
+
     <aside>
-        <h3>Doctor Dashboard</h3>
+        <h3>MediCare Clinic</h3>
+
         <nav>
             <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#doctor">Doctor Information</a></li>
-                <li><a href="#today">Today's Appointments</a></li>
-                <li><a href="#upcoming">Upcoming Appointments</a></li>
-                <li><a href="#schedule">Patient Schedule</a></li>
+                <li><a href="#dd-top">Dashboard</a></li>
+                <li><a href="#dd-today">Today's Appointments</a></li>
+                <li><a href="#dd-upcoming">Upcoming Appointments</a></li>
+                <li><a href="#dd-all">All Appointments</a></li>
+                <li><a href="#dd-slots">My Schedule</a></li>
+                <li><a href="index.html" id="dd-logout">Logout</a></li>
             </ul>
         </nav>
     </aside>
+
     <main>
-        <div class="container" id="home">
-            <h1>Welcome, Doctor!</h1>
-            <p>You Can Manage And View Your Appointments Here.</p>
-            <section class="card-container" id="doctor">
-                <div class="card">
-                    <h3>Doctor Information</h3>
-                    <p><strong>Name:</strong> Dr. Ahmed Mohamed</p>
-                    <p><strong>Specialization:</strong> Cardiology</p>
-                    <p><strong>Gmail:</strong> doctor@gmail.com</p>
+        <div class="container" id="dd-top">
+
+            <h1 id="dd-welcome">Doctor Dashboard</h1>
+
+            <p class="dd-warning hidden" id="dd-warning"></p>
+
+            <section class="card dd-profile dd-needs-doctor">
+                <img src="" alt="Doctor" class="dd-photo" id="dd-photo">
+
+                <div class="dd-profile-info">
+                    <h2 id="dd-name"></h2>
+                    <p id="dd-specialty"></p>
+                    <p><strong>Experience:</strong> <span id="dd-experience"></span></p>
+                    <p><strong>Languages:</strong> <span id="dd-languages"></span></p>
+                    <p><strong>Email:</strong> <span id="dd-email"></span></p>
+                    <p><a href="doctor-profile.html" id="dd-public-link">View my public profile</a></p>
                 </div>
             </section>
-            <section class="card-container" id="today">
-                <div class="card">
-                    <h3>Today's Appointments</h3>
-                    <p>3 Appointments</p>
+
+            <section class="dd-stats dd-needs-doctor">
+                <div class="card dd-stat">
+                    <div class="dd-stat-number" id="dd-count-today">0</div>
+                    <div class="dd-stat-label">Today</div>
                 </div>
-                <!-- Upcoming Appointments -->
-                <div class="card" id="upcoming">
-                    <h3>Upcoming Appointments</h3>
-                    <p>5 Appointments</p>
+
+                <div class="card dd-stat">
+                    <div class="dd-stat-number" id="dd-count-upcoming">0</div>
+                    <div class="dd-stat-label">Upcoming</div>
+                </div>
+
+                <div class="card dd-stat">
+                    <div class="dd-stat-number" id="dd-count-patients">0</div>
+                    <div class="dd-stat-label">Patients</div>
+                </div>
+
+                <div class="card dd-stat">
+                    <div class="dd-stat-number" id="dd-count-cancelled">0</div>
+                    <div class="dd-stat-label">Cancelled</div>
                 </div>
             </section>
-            <section id="schedule">
-                <h2>Patient Schedule</h2>
-                <p>Confirmed Or Pending Appointments</p>
-                <table>
-                    <tr>
-                        <th>Patient Name</th>
-                        <th>ID</th>
-                        <th>Patient Age</th>
-                        <th>Phone Number</th>
-                        <th>Date</th>
-                        <th>Time</th>
-                        <th>Patient Status</th>
-                    </tr>
-                    <tr>
-                        <td>Ahmad Fathy</td>
-                        <td>12</td>
-                        <td>23</td>
-                        <td>023441371</td>
-                        <td>11/12/2027</td>
-                        <td>10:00</td>
-                        <td>
-                            <span class="status status-confirmed">
-                                Confirmed
-                            </span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Ali Waled</td>
-                        <td>11</td>
-                        <td>28</td>
-                        <td>012341371</td>
-                        <td>13/12/2027</td>
-                        <td>3:00</td>
-                        <td>
-                            <span class="status status-confirmed">
-                                Confirmed
-                            </span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Omar Mustafa</td>
-                        <td>2</td>
-                        <td>20</td>
-                        <td>094321371</td>
-                        <td>19/12/2027</td>
-                        <td>1:00</td>
-                        <td>
-                            <span class="status status-pending">
-                                Pending
-                            </span>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>Mustafa Wael</td>
-                        <td>9</td>
-                        <td>19</td>
-                        <td>021001371</td>
-                        <td>10/12/2027</td>
-                        <td>4:00</td>
-                        <td>
-                            <span class="status status-pending">
-                                Pending
-                            </span>
-                        </td>
-                    </tr>
-                </table>
+
+            <section class="dd-section dd-needs-doctor" id="dd-today">
+                <h2>Today's Appointments</h2>
+
+                <div class="dd-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Phone</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dd-today-body"></tbody>
+                    </table>
+                </div>
             </section>
+
+            <section class="dd-section dd-needs-doctor" id="dd-upcoming">
+                <h2>Upcoming Appointments</h2>
+
+                <div class="dd-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Phone</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dd-upcoming-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="dd-section dd-needs-doctor" id="dd-all">
+                <h2>All Appointments</h2>
+
+                <div class="inline-form">
+                    <input type="text" id="dd-search" placeholder="Search by patient name">
+
+                    <select id="dd-filter-period">
+                        <option value="all">All dates</option>
+                        <option value="today">Today</option>
+                        <option value="upcoming">Upcoming</option>
+                        <option value="past">Past</option>
+                    </select>
+
+                    <select id="dd-filter-status">
+                        <option value="all">All statuses</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="dd-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Phone</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dd-all-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="dd-section dd-needs-doctor" id="dd-slots">
+                <h2>My Schedule</h2>
+                <p>These are the time slots patients can book with you. Add or remove slots here.</p>
+
+                <div id="dd-slot-list"></div>
+
+                <form class="inline-form" id="dd-slot-form">
+                    <select id="dd-slot-day" required>
+                        <option value="Saturday">Saturday</option>
+                        <option value="Sunday">Sunday</option>
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                    </select>
+
+                    <input type="time" id="dd-slot-time" required>
+
+                    <button type="submit">Add Slot</button>
+                </form>
+            </section>
+
         </div>
     </main>
-    <footer>
-        <p>Doctor Dashboard - Our Clinic</p>
-    </footer>
+
+    <script src="../js/script.js"></script>
+
 </body>
+
 </html>
