@@ -4,7 +4,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const appointmentsList = document.getElementById("appointments-list");
   if (!appointmentsList) return;
   const tableBody = document.getElementById("appointments-table-body");
-  const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+  if (!tableBody) return;
+
+  const currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
   if (!currentUser){
     appointmentsList.innerHTML = "Please log in first";
     return;
@@ -15,41 +17,54 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const otherPersonHeading = document.getElementById("other-person-heading");
-  if (currentUser.role === "patient") {
-    otherPersonHeading.textContent = "Doctor";
-  } else {
-    otherPersonHeading.textContent = "Patient";
+  if (otherPersonHeading) {
+    otherPersonHeading.textContent =
+      currentUser.role === "patient" ? "Doctor" : "Patient";
   }
 
-  
-  const appointments =
-    JSON.parse(localStorage.getItem("appointments")) || [];
+  const normalizeEmail = email => String(email || "").trim().toLowerCase();
+  const normalizeName = name => String(name || "").trim().toLowerCase();
+  const appointments = JSON.parse(localStorage.getItem("appointments") || "[]");
+  const doctors = JSON.parse(localStorage.getItem("doctors") || "[]");
+  const currentDoctor = currentUser.role === "doctor"
+    ? doctors.find(doctor =>
+      normalizeEmail(doctor.email) === normalizeEmail(currentUser.email)
+    )
+    : null;
+  const doctorId = currentDoctor
+    ? currentDoctor.id !== undefined && currentDoctor.id !== null
+      ? currentDoctor.id
+      : currentDoctor.AutoID
+    : null;
 
-const myAppointments = [];
-
-for (let i = 0; i < appointments.length; i++) {
-    const appointment = appointments[i];
-
-    if (
-        currentUser.role === "patient" &&
-        appointment.patientName === currentUser.name
-    ) {
-        myAppointments.push(appointment);
-    } else if (
-        currentUser.role === "doctor" &&
-        appointment.doctorName === currentUser.name
-    ) {
-        myAppointments.push(appointment);
+  const myAppointments = appointments.filter(appointment => {
+    if (currentUser.role === "patient") {
+      return (currentUser.email &&
+          normalizeEmail(appointment.patientEmail) === normalizeEmail(currentUser.email)) ||
+        (!appointment.patientEmail &&
+          appointment.patientName === currentUser.name);
     }
-}
 
-if (myAppointments.length === 0) {
+    const matchesDoctorId =
+      doctorId !== null &&
+      doctorId !== undefined &&
+      appointment.doctorId !== null &&
+      appointment.doctorId !== undefined &&
+      String(appointment.doctorId) === String(doctorId);
+    const matchesLegacyDoctorName =
+      (appointment.doctorId === null || appointment.doctorId === undefined) &&
+      normalizeName(appointment.doctorName) ===
+        normalizeName(currentDoctor ? currentDoctor.name : currentUser.name);
+
+    return matchesDoctorId || matchesLegacyDoctorName;
+  });
+
+  if (myAppointments.length === 0) {
     tableBody.innerHTML = '<tr><td colspan="4">No appointments found.</td></tr>';
     return;
-}
+  }
 
-for (let i = 0; i < myAppointments.length; i++) {
-    const appointment = myAppointments[i];
+  for (const appointment of myAppointments) {
     const row = document.createElement("tr");
 
     const otherPersonCell = document.createElement("td");
@@ -73,5 +88,5 @@ for (let i = 0; i < myAppointments.length; i++) {
     row.appendChild(statusCell);
 
     tableBody.appendChild(row);
-}
+  }
 });

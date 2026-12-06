@@ -185,18 +185,6 @@ initializeStorage();
 
 //---------------------------- INDEX
 
-    { name: "Ali Ahmed", email: "ali_ahmed@gmail.com", password: "123", role: "admin", phone: "011010628122", AutoID: 501 },
-    { name: "Omar Zeyad", email: "omar_zeyad@gmail.com", password: "123", role: "admin", phone: "01834929812908", AutoID: 502 },
-    { name: "Diaa Awady", email: "diaa_awady@gmail.com", password: "123", role: "doctor", phone: "015675333", AutoID: 1 },
-    { name: "Mariam Ahmed", email: "mariam_ahmed@gmail.com", password: "123", role: "doctor", phone: "012346742", AutoID: 2 },
-    { name: "Mohamed Ehab", email: "mohamed_ehab@gmail.com", password: "123", role: "patient", phone: "0126767676767", AutoID: 201 },
-    { name: "Ahmed Salah", email: "ahmed_salah@gmail.com", password: "123", role: "patient", phone: "0129045674", AutoID: 202 }
-];
-
-if (!localStorage.getItem("users")) {
-    localStorage.setItem("users", JSON.stringify(defaultUsers));
-}
-
 function normalizeUserAutoID(user) {
     if (user.AutoID === undefined || user.AutoID === null) {
         user.AutoID = user.patientId || user.doctorId || user.id;
@@ -706,11 +694,6 @@ document.addEventListener("DOMContentLoaded", function () {
             );
 
             if (docIndex === -1) return;
-    if (!name || !specialty || !email || !image) return;
-
-    if (idVal) {
-      const docIndex = doctors.findIndex((d) => String(d.AutoID) === idVal);
-      if (docIndex === -1) return;
 
             let existingDoc = doctors[docIndex];
             let oldEmail = normalizeEmail(existingDoc.email);
@@ -791,8 +774,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
 
             let newDoctorId = Date.now();
-      const doctorId = getDoctorId();
-      if (doctorId === null) return;
 
             let newDoctor = {
                 id: newDoctorId,
@@ -809,17 +790,6 @@ document.addEventListener("DOMContentLoaded", function () {
             };
 
             doctors.push(newDoctor);
-      const newDoctor = {
-        AutoID: doctorId,
-        name,
-        specialty,
-        experience,
-        email,
-        bio,
-        image,
-      };
-      doctors.push(newDoctor);
-      setData("doctors", doctors);
 
             users.push({
                 id: newDoctorId + 1,
@@ -833,15 +803,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
             setLocalData("doctors", doctors);
             setLocalData("users", users);
-      const newUser = {
-        AutoID: doctorId,
-        name,
-        email,
-        password,
-        role: "doctor",
-      };
-      users.push(newUser);
-      setData("users", users);
 
             alert("Doctor and login account created successfully.");
         }
@@ -870,13 +831,10 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (action === "edit-doc") {
                 let doc = doctors.find(item =>
-                    String(item.id) === String(id)
+                    String(item.id || item.AutoID) === String(id)
                 );
 
                 if (!doc) return;
-      if (action === "edit-doc") {
-        const doc = doctors.find((d) => String(d.AutoID) === String(id));
-        if (!doc) return;
 
                 populateSpecialtyDropdown();
 
@@ -892,7 +850,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     docSpecialtySelect.appendChild(extraOption);
                 }
 
-                docIdInput.value = doc.id;
+                docIdInput.value = doc.id || doc.AutoID;
                 docNameInput.value = doc.name || "";
                 docSpecialtySelect.value = doc.specialty || "";
                 docExpInput.value = doc.experience ?? 0;
@@ -903,67 +861,47 @@ document.addEventListener("DOMContentLoaded", function () {
                     "New Password (leave empty to keep)";
                 docBioInput.value = doc.bio || "";
                 docImageInput.value = doc.image || "";
-        docIdInput.value = doc.AutoID;
-        docNameInput.value = doc.name || "";
-        docSpecialtySelect.value = doc.specialty || "";
-        docExpInput.value = doc.experience ?? 0;
-        docEmailInput.value = doc.email || "";
-        docPasswordInput.value = "";
-        docPasswordInput.removeAttribute("required");
-        docPasswordInput.placeholder = "New Password (leave empty to keep)";
-        docBioInput.value = doc.bio || "";
-        docImageInput.value = doc.image || "";
 
                 docSubmitBtn.textContent = "Update Doctor";
                 docCancelBtn.classList.remove("hidden");
                 docNameInput.focus();
+                return;
             }
 
-            if (action === "delete-doc") {
-                let docToDelete = doctors.find(item =>
-                    String(item.id) === String(id)
-                );
+            if (action !== "delete-doc") return;
 
-                if (!docToDelete) return;
-        docSubmitBtn.textContent = "Update Doctor";
-        docCancelBtn.classList.remove("hidden");
-        docNameInput.focus();
-      } else if (action === "delete-doc") {
-        const docToDelete = doctors.find((d) => String(d.AutoID) === String(id));
-        if (!docToDelete) return;
+            let docToDelete = doctors.find(item =>
+                String(item.id || item.AutoID) === String(id)
+            );
 
-                if (!confirm("Are you sure you want to delete this doctor?")) {
-                    return;
-                }
+            if (!docToDelete) return;
 
-                let updatedDoctors = doctors.filter(item =>
-                    String(item.id) !== String(id)
-                );
-        const filteredDocs = doctors.filter((d) => String(d.AutoID) !== String(id));
-        setData("doctors", filteredDocs);
-
-                let users = getLocalData("users", []).filter(user =>
-                    !(
-                        user.role === "doctor" &&
-                        (
-                            String(user.doctorId) === String(id) ||
-                            normalizeEmail(user.email) === normalizeEmail(docToDelete.email)
-                        )
-                    )
-                );
-
-                setLocalData("doctors", updatedDoctors);
-                setLocalData("users", users);
-
-                if (docIdInput.value === String(id)) {
-                    resetDoctorForm();
-                }
-
-                renderDoctors();
-                renderAppointments();
-
-                alert("Doctor and their account deleted successfully.");
+            if (!confirm("Are you sure you want to delete this doctor?")) {
+                return;
             }
+
+            let updatedDoctors = doctors.filter(item =>
+                String(item.id || item.AutoID) !== String(id)
+            );
+
+            let users = getLocalData("users", []).filter(user =>
+                !(
+                    user.role === "doctor" &&
+                    normalizeEmail(user.email) === normalizeEmail(docToDelete.email)
+                )
+            );
+
+            setLocalData("doctors", updatedDoctors);
+            setLocalData("users", users);
+
+            if (docIdInput.value === String(id)) {
+                resetDoctorForm();
+            }
+
+            renderDoctors();
+            renderAppointments();
+
+            alert("Doctor and their account deleted successfully.");
         });
     }
 
@@ -1129,7 +1067,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         appointments.forEach((app, index) => {
             let doctor = doctors.find(doc =>
-                String(doc.id) === String(app.doctorId)
+                String(doc.id || doc.AutoID) === String(app.doctorId)
             );
 
             let doctorName = doctor
@@ -1139,14 +1077,6 @@ document.addEventListener("DOMContentLoaded", function () {
             let row = document.createElement("tr");
 
             row.innerHTML = `
-    appointments.forEach((app, index) => {
-      const doc = doctors.find((d) => String(d.AutoID) === String(app.doctorId));
-      const doctorName = doc ? doc.name : app.doctorName || "Unknown Doctor";
-      const status = app.status || "Confirmed";
-      const dateTime = ((app.date || "") + " " + (app.time || "")).trim();
-
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
                 <td>${escapeHTML(app.patientName || "Patient")}</td>
                 <td>${escapeHTML(doctorName)}</td>
                 <td>${escapeHTML((app.date || "") + " " + (app.time || ""))}</td>
