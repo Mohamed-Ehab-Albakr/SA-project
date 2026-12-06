@@ -1,17 +1,53 @@
 //---------------------------- INDEX
 // localStorage
 let defaultUsers = [
-    { name: "Ali Ahmed", email: "ali_ahmed@gmail.com", password: "123", role: "admin", phone: "011010628122", id: 501 },
-    { name: "Omar Zeyad", email: "omar_zeyad@gmail.com", password: "123", role: "admin", phone: "01834929812908", id: 502 },
-    { name: "Diaa Awady", email: "diaa_awady@gmail.com", password: "123", role: "doctor", phone: "015675333", id: 1 },
-    { name: "Mariam Ahmed", email: "mariam_ahmed@gmail.com", password: "123", role: "doctor", phone: "012346742", id: 2 },
-    { name: "Mohamed Ehab", email: "mohamed_ehab@gmail.com", password: "123", role: "patient", phone: "0126767676767", id: 201 },
-    { name: "Ahmed Salah", email: "ahmed_salah@gmail.com", password: "123", role: "patient", phone: "0129045674", id: 202 }
+    { name: "Ali Ahmed", email: "ali_ahmed@gmail.com", password: "123", role: "admin", phone: "011010628122", AutoID: 501 },
+    { name: "Omar Zeyad", email: "omar_zeyad@gmail.com", password: "123", role: "admin", phone: "01834929812908", AutoID: 502 },
+    { name: "Diaa Awady", email: "diaa_awady@gmail.com", password: "123", role: "doctor", phone: "015675333", AutoID: 1 },
+    { name: "Mariam Ahmed", email: "mariam_ahmed@gmail.com", password: "123", role: "doctor", phone: "012346742", AutoID: 2 },
+    { name: "Mohamed Ehab", email: "mohamed_ehab@gmail.com", password: "123", role: "patient", phone: "0126767676767", AutoID: 201 },
+    { name: "Ahmed Salah", email: "ahmed_salah@gmail.com", password: "123", role: "patient", phone: "0129045674", AutoID: 202 }
 ];
 
 if (!localStorage.getItem("users")) {
     localStorage.setItem("users", JSON.stringify(defaultUsers));
 }
+
+function normalizeUserAutoID(user) {
+    if (user.AutoID === undefined || user.AutoID === null) {
+        user.AutoID = user.patientId || user.doctorId || user.id;
+    }
+    delete user.patientId;
+    delete user.doctorId;
+    delete user.id;
+}
+
+let storedUsers = JSON.parse(localStorage.getItem("users")) || [];
+for (let i = 0; i < storedUsers.length; i++) {
+    if (storedUsers[i]) normalizeUserAutoID(storedUsers[i]);
+}
+localStorage.setItem("users", JSON.stringify(storedUsers));
+
+let currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+if (currentUser) {
+    normalizeUserAutoID(currentUser);
+    localStorage.setItem("currentUser", JSON.stringify(currentUser));
+}
+
+if (localStorage.getItem("doctors")) {
+    let storedDoctors = JSON.parse(localStorage.getItem("doctors")) || [];
+    for (let i = 0; i < storedDoctors.length; i++) {
+        if (storedDoctors[i]) {
+            if (storedDoctors[i].AutoID === undefined || storedDoctors[i].AutoID === null) {
+                storedDoctors[i].AutoID = storedDoctors[i].doctorId || storedDoctors[i].id;
+            }
+            delete storedDoctors[i].doctorId;
+            delete storedDoctors[i].id;
+        }
+    }
+    localStorage.setItem("doctors", JSON.stringify(storedDoctors));
+}
+
 function getPatientId() {
     const id = Number(localStorage.getItem("nextPatientId")) || 203;
     localStorage.setItem("nextPatientId", id + 1);
@@ -21,6 +57,12 @@ function getPatientId() {
 function getDoctorId() {
     const id = Number(localStorage.getItem("nextDoctorId")) || 3;
     localStorage.setItem("nextDoctorId", id + 1);
+    return id;
+}
+
+function getAdminId() {
+    const id = Number(localStorage.getItem("nextAdminId")) || 503;
+    localStorage.setItem("nextAdminId", id + 1);
     return id;
 }
 // switch between login and register form
@@ -74,7 +116,7 @@ if (registerForm) {
 
         // add new patient from a make account 
         let newPatient = {
-            patientId: getPatientId(),
+            AutoID: getPatientId(),
             name: name,
             phone: phone,
             email: email,
@@ -362,8 +404,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 <td>${escapeHTML(doc.experience)} yrs</td>
                 <td>${escapeHTML(doc.email || "N/A")}</td>
                 <td>
-                    <button type="button" data-action="edit-doc" data-id="${escapeHTML(doc.id)}">Edit</button>
-                    <button type="button" data-action="delete-doc" data-id="${escapeHTML(doc.id)}">Delete</button>
+                    <button type="button" data-action="edit-doc" data-id="${escapeHTML(doc.AutoID)}">Edit</button>
+                    <button type="button" data-action="delete-doc" data-id="${escapeHTML(doc.AutoID)}">Delete</button>
                 </td>
             `;
       tbody.appendChild(tr);
@@ -387,7 +429,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!name || !specialty || !email || !image) return;
 
     if (idVal) {
-      const docIndex = doctors.findIndex((d) => String(d.id) === idVal);
+      const docIndex = doctors.findIndex((d) => String(d.AutoID) === idVal);
       if (docIndex === -1) return;
 
       const existingDoc = doctors[docIndex];
@@ -438,11 +480,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const doctorId = getDoctorId();
       if (doctorId === null) return;
 
-      const newdoctorId = Date.now();
-
       const newDoctor = {
-        id: newdoctorId,
-        doctorId,
+        AutoID: doctorId,
         name,
         specialty,
         experience,
@@ -454,8 +493,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setData("doctors", doctors);
 
       const newUser = {
-        id: Date.now() + 1,
-        doctorId,
+        AutoID: doctorId,
         name,
         email,
         password,
@@ -485,7 +523,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const doctors = getData("doctors", []);
 
       if (action === "edit-doc") {
-        const doc = doctors.find((d) => String(d.id) === String(id));
+        const doc = doctors.find((d) => String(d.AutoID) === String(id));
         if (!doc) return;
 
         populateSpecialtyDropdown();
@@ -501,7 +539,7 @@ document.addEventListener("DOMContentLoaded", () => {
           docSpecialtySelect.appendChild(extraOpt);
         }
 
-        docIdInput.value = doc.id;
+        docIdInput.value = doc.AutoID;
         docNameInput.value = doc.name || "";
         docSpecialtySelect.value = doc.specialty || "";
         docExpInput.value = doc.experience ?? 0;
@@ -516,10 +554,10 @@ document.addEventListener("DOMContentLoaded", () => {
         docCancelBtn.classList.remove("hidden");
         docNameInput.focus();
       } else if (action === "delete-doc") {
-        const docToDelete = doctors.find((d) => String(d.id) === String(id));
+        const docToDelete = doctors.find((d) => String(d.AutoID) === String(id));
         if (!docToDelete) return;
 
-        const filteredDocs = doctors.filter((d) => String(d.id) !== String(id));
+        const filteredDocs = doctors.filter((d) => String(d.AutoID) !== String(id));
         setData("doctors", filteredDocs);
 
         const users = getData("users", []);
@@ -640,7 +678,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     appointments.forEach((app, index) => {
-      const doc = doctors.find((d) => String(d.id) === String(app.doctorId));
+      const doc = doctors.find((d) => String(d.AutoID) === String(app.doctorId));
       const doctorName = doc ? doc.name : app.doctorName || "Unknown Doctor";
       const status = app.status || "Confirmed";
       const dateTime = ((app.date || "") + " " + (app.time || "")).trim();
@@ -710,7 +748,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       const newAdmin = {
-        id: Date.now(),
+        AutoID: getAdminId(),
         name,
         email,
         password,
