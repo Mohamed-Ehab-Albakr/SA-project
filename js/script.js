@@ -1,18 +1,28 @@
 //---------------------------- INDEX
 // localStorage
 let defaultUsers = [
-    { name: "Ali Ahmed", email: "ali_ahmed@gmail.com", password: "123", role: "admin", phone: "011010628122" },
-    { name: "Omar Zeyad", email: "omar_zeyad@gmail.com", password: "123", role: "admin", phone: "01834929812908" },
-    { name: "Diaa Awady", email: "diaa_awady@gmail.com", password: "123", role: "doctor", phone: "015675333" },
-    { name: "Mariam Ahmed", email: "mariam_ahmed@gmail.com", password: "123", role: "doctor", phone: "012346742" },
-    { name: "Mohamed Ehab", email: "mohamed_ehab@gmail.com", password: "123", role: "patient", phone: "0126767676767" },
-    { name: "Ahmed Salah", email: "ahmed_salah@gmail.com", password: "123", role: "patient", phone: "0129045674" }
+    { name: "Ali Ahmed", email: "ali_ahmed@gmail.com", password: "123", role: "admin", phone: "011010628122", id: 501 },
+    { name: "Omar Zeyad", email: "omar_zeyad@gmail.com", password: "123", role: "admin", phone: "01834929812908", id: 502 },
+    { name: "Diaa Awady", email: "diaa_awady@gmail.com", password: "123", role: "doctor", phone: "015675333", id: 1 },
+    { name: "Mariam Ahmed", email: "mariam_ahmed@gmail.com", password: "123", role: "doctor", phone: "012346742", id: 2 },
+    { name: "Mohamed Ehab", email: "mohamed_ehab@gmail.com", password: "123", role: "patient", phone: "0126767676767", id: 201 },
+    { name: "Ahmed Salah", email: "ahmed_salah@gmail.com", password: "123", role: "patient", phone: "0129045674", id: 202 }
 ];
 
 if (!localStorage.getItem("users")) {
     localStorage.setItem("users", JSON.stringify(defaultUsers));
 }
+function getPatientId() {
+    const id = Number(localStorage.getItem("nextPatientId")) || 203;
+    localStorage.setItem("nextPatientId", id + 1);
+    return id;
+}
 
+function getDoctorId() {
+    const id = Number(localStorage.getItem("nextDoctorId")) || 3;
+    localStorage.setItem("nextDoctorId", id + 1);
+    return id;
+}
 // switch between login and register form
 let loginBox = document.getElementById("login-box");
 let registerBox = document.getElementById("register-box");
@@ -64,6 +74,7 @@ if (registerForm) {
 
         // add new patient from a make account 
         let newPatient = {
+            patientId: getPatientId(),
             name: name,
             phone: phone,
             email: email,
@@ -424,10 +435,14 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
+      const doctorId = getDoctorId();
+      if (doctorId === null) return;
+
       const newdoctorId = Date.now();
 
       const newDoctor = {
         id: newdoctorId,
+        doctorId,
         name,
         specialty,
         experience,
@@ -440,6 +455,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const newUser = {
         id: Date.now() + 1,
+        doctorId,
         name,
         email,
         password,
