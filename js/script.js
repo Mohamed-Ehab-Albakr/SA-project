@@ -38,6 +38,20 @@ let defaultDoctors = [
         qualifications: "MD in Cardiology, helwam University.",
         bio: "Specialized in cardiovascular diseases and heart health maintenance.",
         slots: ["Sunday - 02:00 PM", "Tuesday - 05:00 PM", "Thursday - 03:00 PM"]
+    },
+    {
+        id: 3,
+        name: "Dr. Mohamed Ali",
+        specialty: "Nutrition",
+        experience: 8,
+        email: "mohamed_ali@gmail.com",
+        image: "../images/Docor3.png",
+        languages: "English, Arabic",
+        focusAreas: "Weight management, healthy eating plans, diabetes diet, sports nutrition",
+        qualifications: "Bachelor of Nutrition and Dietetics.",
+        bio: "Helps patients build simple and healthy eating habits that fit their daily life.",
+        slots: ["Saturday - 11:00 AM", "Monday - 12:00 PM", "Wednesday - 10:00 AM"],
+        profilePage: "doctor-profile-2.html"
     }
 ];
 
@@ -50,25 +64,6 @@ function getData(key, fallback = []) {
     }
 }
 
-if (!localStorage.getItem("doctors")) {
-    localStorage.setItem("doctors", JSON.stringify(defaultDoctors));
-}
-
-let savedDoctors = getData("doctors", []);
-
-savedDoctors = savedDoctors.map(doctor => {
-    if (String(doctor.id) === "1") {
-        doctor.image = "../images/Docotr1.png";
-    }
-
-    if (String(doctor.id) === "2") {
-        doctor.image = "../images/Doctor2.png";
-    }
-
-    return doctor;
-});
-
-localStorage.setItem("doctors", JSON.stringify(savedDoctors));
 function saveData(key, value) {
     localStorage.setItem(key, JSON.stringify(value));
 }
@@ -77,12 +72,22 @@ function normalizeEmail(email) {
     return String(email || "").trim().toLowerCase();
 }
 
+function formatExperience(experience) {
+    if (typeof experience === "number") {
+        return experience + " years";
+    }
+
+    return experience || "Not specified";
+}
+
 function initializeStorage() {
     let users = getData("users", null);
     let doctors = getData("doctors", null);
+    let needSave = false;
 
     if (!Array.isArray(users)) {
         users = defaultUsers.map(user => ({ ...user }));
+        needSave = true;
     }
 
     if (!Array.isArray(doctors)) {
@@ -90,13 +95,21 @@ function initializeStorage() {
             ...doctor,
             slots: [...doctor.slots]
         }));
+        needSave = true;
     }
 
     if (!Array.isArray(getData("appointments", null))) {
         saveData("appointments", []);
     }
 
-    if (!localStorage.getItem("clinicDoctorsInitialized")) {
+    // default doctors are checked one time only (change "3" to add more default doctors later)
+    if (localStorage.getItem("clinicSeedVersion") !== "3") {
+        let specialties = getData("specialties", null);
+
+        if (!Array.isArray(specialties)) {
+            specialties = ["Cardiology", "Dermatology", "Pediatrics", "Orthopedics"];
+        }
+
         defaultDoctors.forEach(defaultDoctor => {
             let existingDoctor = doctors.find(doctor =>
                 String(doctor.id) === String(defaultDoctor.id)
@@ -121,6 +134,14 @@ function initializeStorage() {
                         existingDoctor[key] = defaultDoctor[key];
                     }
                 });
+
+                if (!existingDoctor.image || existingDoctor.image === "male.jpeg" || existingDoctor.image === "female.jpeg" || existingDoctor.image === "../images/Doctor3.png") {
+                    existingDoctor.image = defaultDoctor.image;
+                }
+            }
+
+            if (existingDoctor.specialty && !specialties.includes(existingDoctor.specialty)) {
+                specialties.push(existingDoctor.specialty);
             }
 
             let email = normalizeEmail(existingDoctor.email || defaultDoctor.email);
@@ -149,11 +170,15 @@ function initializeStorage() {
             }
         });
 
-        localStorage.setItem("clinicDoctorsInitialized", "true");
+        saveData("specialties", specialties);
+        localStorage.setItem("clinicSeedVersion", "3");
+        needSave = true;
     }
 
-    saveData("users", users);
-    saveData("doctors", doctors);
+    if (needSave) {
+        saveData("users", users);
+        saveData("doctors", doctors);
+    }
 }
 
 initializeStorage();
@@ -407,7 +432,6 @@ document.addEventListener("DOMContentLoaded", function () {
         logoutLink.addEventListener("click", function (event) {
             event.preventDefault();
 
-//---------------------------- ADMIN DASHBOARD
             if (confirm("Are you sure you want to logout?")) {
                 logout();
             }
@@ -463,11 +487,20 @@ function renderPatientAppointments(currentUser) {
     });
 }
 
+//---------------------------- ADMIN DASHBOARD
 
 document.addEventListener("DOMContentLoaded", function () {
     const docForm = document.getElementById("doctorForm");
 
     if (!docForm) return;
+
+    let adminUser = getData("currentUser", null);
+
+    if (!adminUser || adminUser.role !== "admin") {
+        alert("Unauthorized access. Please log in as an admin.");
+        window.location.href = "index.html";
+        return;
+    }
 
     const getLocalData = (key, fallback = []) => {
         let value = getData(key, fallback);
@@ -1184,8 +1217,8 @@ document.addEventListener("DOMContentLoaded", function () {
             image.src = resolveImagePath(doc.image || "");
             image.alt = doc.name || "Doctor";
             image.style.width = "100%";
-            image.style.height = "180px";
-            image.style.objectFit = "cover";
+            image.style.height = "260px";
+            image.style.objectFit = "contain";
             image.style.borderRadius = "6px";
             image.style.marginBottom = "10px";
 
@@ -1204,7 +1237,7 @@ document.addEventListener("DOMContentLoaded", function () {
             let experience = document.createElement("p");
 
             experience.textContent =
-                "Experience: " + doc.experience + " years";
+                "Experience: " + formatExperience(doc.experience);
 
             experience.style.color = "#777";
             experience.style.marginBottom = "15px";
@@ -1212,7 +1245,7 @@ document.addEventListener("DOMContentLoaded", function () {
             let profileLink = document.createElement("a");
 
             profileLink.href =
-                "doctor-profile.html?id=" + encodeURIComponent(doc.id);
+                (doc.profilePage || "doctor-profile.html") + "?id=" + encodeURIComponent(doc.id);
 
             profileLink.textContent = "View Profile";
             profileLink.style.display = "inline-block";
@@ -1279,6 +1312,8 @@ document.addEventListener("DOMContentLoaded", function () {
     let params = new URLSearchParams(window.location.search);
     let doctorId = params.get("id");
 
+    let pageName = window.location.pathname.split("/").pop();
+
     let doctor = null;
 
     if (doctorId !== null) {
@@ -1286,7 +1321,9 @@ document.addEventListener("DOMContentLoaded", function () {
             String(doc.id) === String(doctorId)
         );
     } else {
-        doctor = doctors[0] || null;
+        doctor = doctors.find(doc =>
+            doc.profilePage === pageName
+        ) || doctors[0] || null;
     }
 
     if (!doctor) {
@@ -1323,7 +1360,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (profileRows.length >= 5) {
         let values = [
-            doctor.experience + " years",
+            formatExperience(doctor.experience),
             doctor.languages || "Not specified",
             doctor.focusAreas || "Not specified",
             doctor.qualifications || "Not specified",
@@ -1340,24 +1377,6 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         }
     }
-
-    let dpName = document.getElementById("dp-name");
-    let dpSpecialty = document.getElementById("dp-specialty");
-    let dpImage = document.getElementById("dp-image");
-    let dpExperience = document.getElementById("dp-experience");
-    let dpLanguages = document.getElementById("dp-languages");
-    let dpFocus = document.getElementById("dp-focus");
-    let dpQualifications = document.getElementById("dp-qualifications");
-    let dpBio = document.getElementById("dp-bio");
-
-    if (dpName) dpName.textContent = doctor.name;
-    if (dpSpecialty) dpSpecialty.textContent = doctor.specialty;
-    if (dpImage) dpImage.src = doctor.image || "";
-    if (dpExperience) dpExperience.textContent = doctor.experience + " years";
-    if (dpLanguages) dpLanguages.textContent = doctor.languages || "Not specified";
-    if (dpFocus) dpFocus.textContent = doctor.focusAreas || "Not specified";
-    if (dpQualifications) dpQualifications.textContent = doctor.qualifications || "Not specified";
-    if (dpBio) dpBio.textContent = doctor.bio || "Not specified";
 
     function getNextDate(dayName) {
         let days = [
@@ -1436,20 +1455,26 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (!slot) return;
 
-            if (isBooked(slot.date, slot.time)) {
-                return;
-            }
-
             let li = document.createElement("li");
 
             li.className = "slot-item";
             li.textContent = slot.label;
 
-            li.style.cursor = "pointer";
             li.style.padding = "10px";
             li.style.margin = "5px 0";
             li.style.border = "1px solid #ddd";
             li.style.borderRadius = "4px";
+
+            if (isBooked(slot.date, slot.time)) {
+                li.textContent = slot.label + " (Booked)";
+                li.style.opacity = "0.5";
+                li.style.cursor = "not-allowed";
+
+                slotsList.appendChild(li);
+                return;
+            }
+
+            li.style.cursor = "pointer";
 
             li.addEventListener("click", function () {
                 slotsList.querySelectorAll(".slot-item").forEach(item => {
@@ -1636,5 +1661,488 @@ document.addEventListener("DOMContentLoaded", function () {
     window.cancelAppointment = cancelAppointment;
 
     renderMyAppointments();
+
+});
+//---------------------------- DOCTOR DASHBOARD
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const dashboard = document.getElementById("dd-top");
+
+    if (!dashboard) return;
+
+    // Check doctor login
+    let currentUser = getData("currentUser", null);
+
+    if (!currentUser || currentUser.role !== "doctor") {
+        alert("Please login as a doctor.");
+        window.location.href = "index.html";
+        return;
+    }
+
+    // Get doctor data
+    function getDoctor() {
+        let doctors = getData("doctors", []);
+
+        return doctors.find(doc =>
+            (
+                currentUser.doctorId &&
+                String(doc.id) === String(currentUser.doctorId)
+            ) ||
+            normalizeEmail(doc.email) === normalizeEmail(currentUser.email)
+        );
+    }
+
+    let doctor = getDoctor();
+
+    if (!doctor) {
+        document.getElementById("dd-warning").textContent =
+            "Doctor profile not found. Please contact the administrator.";
+
+        document.getElementById("dd-warning").classList.remove("hidden");
+
+        document.querySelectorAll(".dd-needs-doctor").forEach(section => {
+            section.style.display = "none";
+        });
+
+        return;
+    }
+
+   
+    function getAppointments() {
+        let appointments = getData("appointments", []);
+
+        return appointments.filter(app =>
+            String(app.doctorId) === String(doctor.id)
+        );
+    }
+
+    
+    function getPatientPhone(email) {
+        let users = getData("users", []);
+
+        let patient = users.find(user =>
+            user.role === "patient" &&
+            normalizeEmail(user.email) === normalizeEmail(email)
+        );
+
+        return patient ? patient.phone || "N/A" : "N/A";
+    }
+
+    
+    function getToday() {
+        let today = new Date();
+
+        let year = today.getFullYear();
+        let month = String(today.getMonth() + 1).padStart(2, "0");
+        let day = String(today.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    
+    function formatDate(date) {
+        if (!date) return "N/A";
+
+        let parts = date.split("-");
+
+        if (parts.length !== 3) return date;
+
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function getStatus(app) {
+        return app.status || "Confirmed";
+    }
+
+
+    function isCancelled(app) {
+        return getStatus(app).toLowerCase() === "cancelled";
+    }
+
+    function renderDoctorProfile() {
+        document.getElementById("dd-welcome").textContent =
+            `Welcome, ${doctor.name}`;
+
+        document.getElementById("dd-name").textContent =
+            doctor.name || currentUser.name;
+
+        document.getElementById("dd-specialty").textContent =
+            doctor.specialty || "Not specified";
+
+        document.getElementById("dd-experience").textContent =
+            formatExperience(doctor.experience);
+
+        document.getElementById("dd-languages").textContent =
+            doctor.languages || "Not specified";
+
+        document.getElementById("dd-email").textContent =
+            currentUser.email;
+
+        let photo = document.getElementById("dd-photo");
+
+        photo.src = doctor.image || "";
+        photo.alt = doctor.name || "Doctor";
+
+        let publicLink = document.getElementById("dd-public-link");
+
+        if (publicLink) {
+            publicLink.href =
+                `doctor-profile.html?id=${encodeURIComponent(doctor.id)}`;
+        }
+    }
+
+    
+    function createAppointmentRow(app, showDate) {
+        let row = document.createElement("tr");
+
+        let values = [
+            app.patientName || "Unknown Patient",
+            getPatientPhone(app.patientEmail)
+        ];
+
+        if (showDate) {
+            values.push(formatDate(app.date));
+        }
+
+        values.push(
+            app.time || "N/A",
+            getStatus(app)
+        );
+
+        values.forEach(value => {
+            let cell = document.createElement("td");
+
+            cell.textContent = value;
+
+            row.appendChild(cell);
+        });
+
+        let actionCell = document.createElement("td");
+
+        if (!isCancelled(app)) {
+            let cancelButton = document.createElement("button");
+
+            cancelButton.type = "button";
+            cancelButton.textContent = "Cancel";
+
+            cancelButton.addEventListener("click", function () {
+                cancelDoctorAppointment(app.id);
+            });
+
+            actionCell.appendChild(cancelButton);
+
+        } else {
+            actionCell.textContent = "No Action";
+        }
+
+        row.appendChild(actionCell);
+
+        return row;
+    }
+
+  
+    function cancelDoctorAppointment(appointmentId) {
+
+        if (!confirm("Are you sure you want to cancel this appointment?")) {
+            return;
+        }
+
+        let appointments = getData("appointments", []);
+
+        let appointment = appointments.find(app =>
+            String(app.id) === String(appointmentId) &&
+            String(app.doctorId) === String(doctor.id)
+        );
+
+        if (!appointment || isCancelled(appointment)) return;
+
+        appointment.status = "Cancelled";
+
+        saveData("appointments", appointments);
+
+        renderDashboard();
+    }
+
+    function renderTodayAppointments(appointments) {
+        let tbody = document.getElementById("dd-today-body");
+
+        tbody.innerHTML = "";
+
+        let todayAppointments = appointments.filter(app =>
+            app.date === getToday() && !isCancelled(app)
+        );
+
+        if (todayAppointments.length === 0) {
+            tbody.innerHTML =
+                '<tr><td colspan="5">No appointments today.</td></tr>';
+
+            return;
+        }
+
+        todayAppointments.forEach(app => {
+            tbody.appendChild(createAppointmentRow(app, false));
+        });
+    }
+
+
+    function renderUpcomingAppointments(appointments) {
+        let tbody = document.getElementById("dd-upcoming-body");
+
+        tbody.innerHTML = "";
+
+        let upcomingAppointments = appointments.filter(app =>
+            app.date > getToday() && !isCancelled(app)
+        );
+
+        if (upcomingAppointments.length === 0) {
+            tbody.innerHTML =
+                '<tr><td colspan="6">No upcoming appointments.</td></tr>';
+
+            return;
+        }
+
+        upcomingAppointments.sort((a, b) =>
+            a.date.localeCompare(b.date)
+        );
+
+        upcomingAppointments.forEach(app => {
+            tbody.appendChild(createAppointmentRow(app, true));
+        });
+    }
+
+   
+    function renderAllAppointments(appointments) {
+        let tbody = document.getElementById("dd-all-body");
+
+        tbody.innerHTML = "";
+
+        let searchInput = document.getElementById("dd-search");
+        let periodFilter = document.getElementById("dd-filter-period");
+        let statusFilter = document.getElementById("dd-filter-status");
+
+        let searchValue = searchInput.value.trim().toLowerCase();
+        let periodValue = periodFilter.value;
+        let statusValue = statusFilter.value;
+
+        let filtered = appointments.filter(app => {
+
+            let matchesName =
+                String(app.patientName || "")
+                    .toLowerCase()
+                    .includes(searchValue);
+
+            let matchesPeriod = true;
+
+            if (periodValue === "today") {
+                matchesPeriod = app.date === getToday();
+
+            } else if (periodValue === "upcoming") {
+                matchesPeriod = app.date > getToday();
+
+            } else if (periodValue === "past") {
+                matchesPeriod = app.date < getToday();
+            }
+
+            let matchesStatus = true;
+
+            if (statusValue === "confirmed") {
+                matchesStatus = !isCancelled(app);
+
+            } else if (statusValue === "cancelled") {
+                matchesStatus = isCancelled(app);
+            }
+
+            return matchesName && matchesPeriod && matchesStatus;
+        });
+
+        if (filtered.length === 0) {
+            tbody.innerHTML =
+                '<tr><td colspan="6">No appointments found.</td></tr>';
+
+            return;
+        }
+
+        filtered.sort((a, b) =>
+            String(b.date || "").localeCompare(String(a.date || ""))
+        );
+
+        filtered.forEach(app => {
+            tbody.appendChild(createAppointmentRow(app, true));
+        });
+    }
+
+  
+    function renderStatistics(appointments) {
+        let today = getToday();
+
+        let todayAppointments = appointments.filter(app =>
+            app.date === today && !isCancelled(app)
+        );
+
+        let upcomingAppointments = appointments.filter(app =>
+            app.date > today && !isCancelled(app)
+        );
+
+        let cancelledAppointments = appointments.filter(app =>
+            isCancelled(app)
+        );
+
+        let uniquePatients = new Set(
+            appointments
+                .filter(app => !isCancelled(app))
+                .map(app => normalizeEmail(app.patientEmail))
+        );
+
+        document.getElementById("dd-count-today").textContent =
+            todayAppointments.length;
+
+        document.getElementById("dd-count-upcoming").textContent =
+            upcomingAppointments.length;
+
+        document.getElementById("dd-count-patients").textContent =
+            uniquePatients.size;
+
+        document.getElementById("dd-count-cancelled").textContent =
+            cancelledAppointments.length;
+    }
+
+
+    function renderSlots() {
+        let slotsList = document.getElementById("dd-slot-list");
+
+        slotsList.innerHTML = "";
+
+        if (!Array.isArray(doctor.slots)) {
+            doctor.slots = [];
+        }
+
+        if (doctor.slots.length === 0) {
+            slotsList.textContent = "No available slots.";
+            return;
+        }
+
+        doctor.slots.forEach((slot, index) => {
+
+            let item = document.createElement("div");
+
+            item.className = "dd-slot-item";
+
+            let slotText = document.createElement("span");
+
+            slotText.textContent = slot;
+
+            let removeButton = document.createElement("button");
+
+            removeButton.type = "button";
+            removeButton.textContent = "Remove";
+
+            removeButton.addEventListener("click", function () {
+
+                if (!confirm("Remove this slot from your schedule?")) {
+                    return;
+                }
+
+                doctor.slots.splice(index, 1);
+
+                saveData("doctors", getUpdatedDoctors());
+
+                renderSlots();
+            });
+
+            item.appendChild(slotText);
+            item.appendChild(removeButton);
+
+            slotsList.appendChild(item);
+        });
+    }
+
+  
+    function getUpdatedDoctors() {
+        let doctors = getData("doctors", []);
+
+        return doctors.map(doc =>
+            String(doc.id) === String(doctor.id)
+                ? doctor
+                : doc
+        );
+    }
+
+   
+    let slotForm = document.getElementById("dd-slot-form");
+
+    slotForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        let day = document.getElementById("dd-slot-day").value;
+        let time = document.getElementById("dd-slot-time").value;
+
+        if (!day || !time) return;
+
+       
+        let [hours, minutes] = time.split(":");
+
+        let hour = Number(hours);
+        let period = hour >= 12 ? "PM" : "AM";
+
+        hour = hour % 12 || 12;
+
+        let formattedTime =
+            `${String(hour).padStart(2, "0")}:${minutes} ${period}`;
+
+        let newSlot = `${day} - ${formattedTime}`;
+
+        if (doctor.slots.includes(newSlot)) {
+            alert("This slot already exists.");
+            return;
+        }
+
+        doctor.slots.push(newSlot);
+
+        saveData("doctors", getUpdatedDoctors());
+
+        slotForm.reset();
+
+        renderSlots();
+
+        alert("Schedule updated successfully!");
+    });
+
+    // Search and filter events
+    document.getElementById("dd-search").addEventListener("input", function () {
+        renderAllAppointments(getAppointments());
+    });
+
+    document.getElementById("dd-filter-period").addEventListener("change", function () {
+        renderAllAppointments(getAppointments());
+    });
+
+    document.getElementById("dd-filter-status").addEventListener("change", function () {
+        renderAllAppointments(getAppointments());
+    });
+
+  
+    function renderDashboard() {
+        let appointments = getAppointments();
+
+        renderStatistics(appointments);
+        renderTodayAppointments(appointments);
+        renderUpcomingAppointments(appointments);
+        renderAllAppointments(appointments);
+        renderSlots();
+    }
+
+ 
+    document.getElementById("dd-logout").addEventListener("click", function (event) {
+        event.preventDefault();
+
+        if (confirm("Are you sure you want to logout?")) {
+            logout();
+        }
+    });
+
+  
+    renderDoctorProfile();
+    renderDashboard();
 
 });
