@@ -53,6 +53,40 @@ a:hover {
     text-decoration: underline;
 }
 
+.role-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 12px 5%;
+    background: radial-gradient(circle, #47b0b6, #174c66);
+}
+
+.navbar .role-navigation {
+    margin-left: auto;
+    padding: 0;
+    background: transparent;
+}
+
+.role-navigation a {
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease;
+}
+
+.role-navigation a:hover,
+.role-navigation a:focus-visible {
+    background-color: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    text-decoration: none;
+}
+
 button {
     background-color: #168b91;
     color: white;
@@ -404,6 +438,22 @@ table tr:hover {
     margin: 0 0 20px 0;
 }
 
+.auth-wrapper #session-panel {
+    padding: 28px;
+}
+
+.auth-wrapper #session-panel h2 {
+    margin: 0 0 10px;
+}
+
+.auth-wrapper #session-panel p {
+    margin: 0 0 16px;
+}
+
+.auth-wrapper #session-panel button {
+    min-width: 120px;
+}
+
 .form-container label {
     display: block;
     margin-bottom: 8px;
@@ -476,6 +526,10 @@ table tr:hover {
     justify-content: space-between;
     align-items: center;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.auth-wrapper [hidden] {
+    display: none !important;
 }
 
 /* profile form */
@@ -853,10 +907,39 @@ main.container h1 {
     font-size: 26px;
 }
 
+.appointment-date-field {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+#appointment-date {
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 10px 12px;
+    border: 1px solid #cbd6dc;
+    border-radius: 6px;
+    font: inherit;
+}
+
 .schedule-card button {
     width: 100%;
     font-size: 20px;
     padding: 15px 18px;
+}
+
+.schedule-card button:disabled,
+.schedule-card button:disabled:hover {
+    background-color: #87949b;
+    cursor: not-allowed;
+}
+
+.booking-login-note {
+    margin: 12px 0 0;
+    color: #556670;
+    font-size: 15px;
 }
 
 footer {
@@ -920,6 +1003,10 @@ footer {
     text-align: center;
 }
 
+.dd-stat[hidden] {
+    display: none;
+}
+
 .dd-stat-number {
     font-size: 34px;
     font-weight: bold;
@@ -953,16 +1040,36 @@ footer {
     background-color: #8f2020;
 }
 
-.dd-slot {
+.dd-slot-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 14px;
+    width: 100%;
+    max-width: 560px;
     background-color: white;
     border: 1px solid #e0e6eb;
-    border-radius: 6px;
-    padding: 10px 14px;
+    border-radius: 8px;
+    padding: 12px 16px;
     margin-bottom: 10px;
+}
+
+.dd-slot-item span {
+    flex: 1;
+    min-width: 0;
+}
+
+.dd-slot-remove {
+    flex: 0 0 auto;
+    min-width: 88px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background-color: #b52b2b;
+    font-size: 15px;
+}
+
+.dd-slot-remove:hover {
+    background-color: #8f2020;
 }
 
 .dd-note {
@@ -972,12 +1079,6 @@ footer {
 }
 
 @media (max-width: 768px) {
-    .dd-page aside {
-        position: static;
-        width: 100%;
-        min-height: auto;
-    }
-
     .dd-page main {
         margin-left: 0;
         padding: 20px;
@@ -987,4 +1088,18 @@ footer {
         flex-direction: column;
         align-items: flex-start;
     }
+
+    .dd-slot-item {
+        gap: 10px;
+        padding: 10px 12px;
+    }
+
+    .dd-slot-remove {
+        min-width: 76px;
+        padding: 8px 10px;
+    }
+}
+
+.dd-page main {
+    margin-left: 0;
 }

@@ -6,25 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Doctor Dashboard</title>
     <link rel="stylesheet" href="../css/Style.css">
-    <link rel="stylesheet" href="../css/doctor-dashboard.css">
 </head>
 
 <body class="dd-page">
 
-    <aside>
-        <h3>MediCare Clinic</h3>
-
-        <nav>
-            <ul>
-                <li><a href="#dd-top">Dashboard</a></li>
-                <li><a href="#dd-today">Today's Appointments</a></li>
-                <li><a href="#dd-upcoming">Upcoming Appointments</a></li>
-                <li><a href="#dd-all">All Appointments</a></li>
-                <li><a href="#dd-slots">My Schedule</a></li>
-                <li><a href="index.html" id="dd-logout">Logout</a></li>
-            </ul>
-        </nav>
-    </aside>
+    <header>
+        <div class="navbar">
+            <div class="logo">CarePoint</div>
+        </div>
+    </header>
 
     <main>
         <div class="container" id="dd-top">
@@ -65,6 +55,11 @@
                 <div class="card dd-stat">
                     <div class="dd-stat-number" id="dd-count-cancelled">0</div>
                     <div class="dd-stat-label">Cancelled</div>
+                </div>
+
+                <div class="card dd-stat" id="dd-hours-stat" hidden>
+                    <div class="dd-stat-number" id="dd-count-hours-this-month">0</div>
+                    <div class="dd-stat-label">Hours Worked This Month</div>
                 </div>
             </section>
 

@@ -13,33 +13,57 @@
 
     <header>
         <nav class="navbar">
-            <a href="#" class="logo">MediCare</a>
+            <a href="index.html" class="logo">MediCare</a>
 
             <ul class="nav-menu">
-                <li><a href="#">Home</a></li>
-                <li><a href="#">Doctors</a></li>
-                <li><a href="#">Appointments</a></li>
-                <li><a href="#">Contact</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="doctors.html">Doctors</a></li>
+                <li><a href="my-appointments.html">Appointments</a></li>
+                <li><a href="pateint-dashboard.html">Contact</a></li>
             </ul>
 
-            <a href="#" class="main-button">Login</a>
+            <a href="index.html" class="main-button">Login</a>
         </nav>
     </header>
 
     <main>
         <h1>My Appointments</h1>
         <div id="appointments-list">
-            <table>
-                <thead>
-                    <tr>
-                        <th id="other-person-heading">Person</th>
-                        <th>Date</th>
-                        <th>Time</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody id="appointments-table-body"></tbody>
-            </table>
+            <section>
+                <h2>Upcoming Appointments</h2>
+                <div class="appointments-table-div">
+                    <table class="appointments-table">
+                        <thead>
+                            <tr>
+                                <th class="other-person-heading">Person</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="upcoming-appointments-body"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section>
+                <h2>Previous Appointments</h2>
+                <div class="appointments-table-div">
+                    <table class="appointments-table">
+                        <thead>
+                            <tr>
+                                <th class="other-person-heading">Person</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="previous-appointments-body"></tbody>
+                    </table>
+                </div>
+            </section>
         </div>
     </main>
    
@@ -49,5 +73,6 @@
         <p>© 2026 MediCare. All Rights Reserved.</p>
     </footer>
 
+    <script src="../js/script.js"></script>
 </body>
 </html>

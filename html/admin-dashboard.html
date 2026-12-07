@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin Dashboard - MyClinic</title>
     <link rel="stylesheet" href="../css/Style.css" />
-    <link rel="stylesheet" href="../css/admin-dashboard.css" />
   </head>
   <body id="admin-page">
     <header>
@@ -110,13 +109,14 @@
               required
             />
             <button type="submit">Add Specialty</button>
+            <button type="button" id="specialty-cancel-btn" class="btn-secondary hidden">Cancel Edit</button>
           </form>
 
           <table id="spec-table">
             <thead>
               <tr>
                 <th>Specialty</th>
-                <th>Action</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody></tbody>
